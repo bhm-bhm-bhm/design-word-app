@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+    <title>디자인 단어 앱 - Premium Learning Experience</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+    <div class="di"></div>
+    <div class="sbar dark" id="topSbar">
+        <span>9:41</span>
+        <div style="display:flex;gap:5px">
+            <span>●●●</span>
+            <span>🔋</span>
+        </div>
+    </div>
+
+    <!-- 1. 로그인 -->
+    <div class="screen active" id="sc-login">
+        <div class="login-bg">
+            <div class="lg"></div>
+            <img src="design_learning_hero_1774524655826.png" alt="Design Learning" class="lg-hero-img">
+            <div class="lg-inner">
+                <div class="lg-top">
+                    <div class="lg-badge">📚 디자인 단어 학습 앱</div>
+                    <div class="lg-title">디자인 단어를<br><em>매일</em> 공부해요</div>
+                    <div class="lg-sub">로그인하면 학습 기록이<br>영구적으로 저장돼요</div>
+                </div>
+                <div class="lg-btns">
+                    <!-- Google -->
+                    <button class="s-btn btn-google" id="btnGoogle">
+                        <div class="s-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20"><path d="M19.6 10.23c0-.68-.06-1.36-.18-2H10v3.79h5.4a4.64 4.64 0 01-2.01 3.04v2.52h3.26c1.9-1.75 3-4.32 3-7.35z" fill="#4285F4"/><path d="M10 20c2.7 0 4.97-.9 6.63-2.42l-3.26-2.52c-.9.6-2.05.96-3.37.96-2.6 0-4.79-1.75-5.58-4.11H1.07v2.6A9.99 9.99 0 0010 20z" fill="#34A853"/><path d="M4.42 11.91A5.97 5.97 0 014.1 10c0-.67.12-1.32.32-1.91V5.49H1.07A9.99 9.99 0 000 10c0 1.62.39 3.14 1.07 4.51l3.35-2.6z" fill="#FBBC05"/><path d="M10 3.98c1.46 0 2.77.5 3.8 1.49l2.84-2.84A9.94 9.94 0 0010 0 9.99 9.99 0 001.07 5.49l3.35 2.6C5.21 5.74 7.4 3.98 10 3.98z" fill="#EA4335"/></svg>
+                        </div>
+                        <span class="s-text">Google로 시작하기</span>
+                    </button>
+                    <!-- Kakao -->
+                    <button class="s-btn btn-kakao" id="btnKakao">
+                        <div class="s-icon">
+                            <svg width="22" height="21" viewBox="0 0 22 21"><path fill-rule="evenodd" clip-rule="evenodd" d="M11 0C4.925 0 0 3.925 0 8.765c0 3.12 1.965 5.865 4.94 7.44L3.8 20.36a.45.45 0 00.655.49l5.11-3.39C10.04 17.54 10.515 17.56 11 17.56c6.075 0 11-3.925 11-8.795S17.075 0 11 0z" fill="rgba(0,0,0,.85)"/></svg>
+                        </div>
+                        <span class="s-text">카카오로 시작하기</span>
+                    </button>
+                    <div class="lg-terms">로그인 시 <em>서비스 이용약관</em> 및 <em>개인정보 처리방침</em>에 동의하게 됩니다</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1.5. 추가 정보 입력 (닉네임 설정) -->
+    <div class="screen" id="sc-setup">
+        <div class="setup-body">
+            <div class="setup-icon">👤</div>
+            <div class="setup-title">거의 다 왔어요!</div>
+            <div class="setup-sub">앱에서 사용할 <em>중복되지 않는 이름</em>을 정해주세요.</div>
+            
+            <div class="setup-input-wrap">
+                <input type="text" id="setupUsername" placeholder="닉네임 입력 (최소 2자)" maxlength="12">
+                <div class="setup-tip" id="setupTip">알파벳, 숫자, 한글이 가능해요</div>
+            </div>
+
+            <button class="setup-btn" id="btnCompleteSetup" onclick="completeSetup()">시작하기</button>
+            <div class="setup-back" onclick="doLogout()">다음에 하기 (로그아웃)</div>
+        </div>
+        <div class="hbar-wrap"><div class="hbar"></div></div>
+    </div>
+
+    <!-- 2. 홈 -->
+    <div class="screen" id="sc-home">
+        <div class="body">
+            <div class="h-head">
+                <div class="h-greet" id="homeGreet">안녕하세요</div>
+                <div class="h-title">오늘도 <em>디자인 단어</em><br>공부해볼까요?</div>
+                
+                <div class="featured-card">
+                    <div class="f-lbl">추천 오늘의 단어</div>
+                    <div class="f-row">
+                        <div class="f-info">
+                            <div class="f-eng">Material Design</div>
+                            <div class="f-kor">매티리얼 디자인</div>
+                        </div>
+                        <div class="f-go" onclick="goWords('uiux')">도전 →</div>
+                    </div>
+                </div>
+
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="homeSearch" placeholder="궁금한 단어를 검색해보세요" onkeyup="handleSearch(event)">
+                </div>
+
+                <div class="h-btn-row">
+                    <button class="cta-btn" id="ctaHome" style="background:#FFB1B1">
+                        <span style="font-size:13px;font-weight:700;color:#7A2828;white-space:nowrap;font-family:inherit">이어서 공부하기</span>
+                        <div class="cta-icon" id="ctaHomeIcon" style="background:rgba(122,40,40,.12)">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 3L6.5 7L3 11" stroke="#7A2828" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 3L11 7L7.5 11" stroke="#7A2828" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                    </button>
+                </div>
+            </div>
+            <div class="auth-banner off" id="authBanner">
+                <div class="auth-dot"></div>
+                <span id="authBannerTxt">비회원 모드 — 기록이 저장되지 않아요</span>
+            </div>
+            <div class="prog">
+                <div class="prog-lbl">오늘의 목표</div>
+                <div class="prog-row">
+                    <div class="prog-num" id="progNum">0 <small>/ 20단어</small></div>
+                    <div class="prog-pct" id="progPct">0%</div>
+                </div>
+                <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+                <div class="prog-sub" id="progSub">오늘 학습을 시작해보세요!</div>
+            </div>
+            <div class="sec-lbl">카테고리 선택</div>
+            <div class="cat-outer" id="co">
+                <div class="cat-track" id="ct">
+                    <div class="cat-page">
+                        <div class="cc p1c1" onclick="goWords('visual')"><div class="cc-top"><div class="ci">🎨</div><div class="cn">시각·그래픽</div></div><div class="ck">50개</div></div>
+                        <div class="cc p1c2" onclick="goWords('product')"><div class="cc-top"><div class="ci">📦</div><div class="cn">산업·제품</div></div><div class="ck">30개</div></div>
+                        <div class="cc p1c3" onclick="goWords('space')"><div class="cc-top"><div class="ci">🏛️</div><div class="cn">환경·공간</div></div><div class="ck">40개</div></div>
+                        <div class="cc p1c4" onclick="goWords('fashion')"><div class="cc-top"><div class="ci">👗</div><div class="cn">패션·공예</div></div><div class="ck">40개</div></div>
+                        <div class="cc p1c5" onclick="goWords('uiux')"><div class="cc-top"><div class="ci">🖥️</div><div class="cn">웹·UI·UX</div></div><div class="ck">60개</div></div>
+                        <div class="cc p1c6" onclick="goWords('method')"><div class="cc-top"><div class="ci">📐</div><div class="cn">디자인방법론</div></div><div class="ck">15개</div></div>
+                        <div class="cc p1c7" onclick="goWords('dev')"><div class="cc-top"><div class="ci">⚙️</div><div class="cn">개발·기술</div></div><div class="ck">30개</div></div>
+                        <div class="cc p1c8" onclick="goWords('mkt')"><div class="cc-top"><div class="ci">📣</div><div class="cn">마케팅·분석</div></div><div class="ck">20개</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="dots"><div class="dot on" id="d0"></div><div class="dot" id="d1"></div></div>
+        </div>
+        <div class="bnav">
+            <button class="ni on" onclick="showSc('home')"><span class="ni-ic">🏠</span>홈</button>
+            <button class="ni" onclick="goWords('uiux')"><span class="ni-ic">📖</span>단어장</button>
+            <button class="ni"><span class="ni-ic">📊</span>통계</button>
+            <button class="ni" onclick="showSc('mypage')"><span class="ni-ic">👤</span>내 정보</button>
+        </div>
+        <div class="hbar-wrap"><div class="hbar"></div></div>
+    </div>
+
+    <!-- 3. 단어 목록 -->
+    <div class="screen" id="sc-words">
+        <div class="wl-head">
+            <button class="back-btn" onclick="showSc('home')">←</button>
+            <div><div class="wl-title" id="wlTitle">-</div><div class="wl-sub">탭하면 설명이 펼쳐져요</div></div>
+            <div class="wl-search-toggle" onclick="toggleWlSearch()">🔍</div>
+        </div>
+        <div class="wl-search-bar" id="wlSearchBar" style="display:none">
+            <input type="text" id="wlSearchInput" placeholder="단어 검색..." onkeyup="filterWords()">
+        </div>
+        <div class="sub-chips" id="chips"></div>
+        <div class="wcnt-bar" id="wcnt"></div>
+        <div class="wlist" id="wlist"></div>
+        <button class="done-btn" id="doneBtn" onclick="goQuiz()">공부 완료 → 퀴즈 풀기</button>
+        <div class="bnav">
+            <button class="ni" onclick="showSc('home')"><span class="ni-ic">🏠</span>홈</button>
+            <button class="ni on"><span class="ni-ic">📖</span>단어장</button>
+            <button class="ni"><span class="ni-ic">📊</span>통계</button>
+            <button class="ni" onclick="showSc('mypage')"><span class="ni-ic">👤</span>내 정보</button>
+        </div>
+        <div class="hbar-wrap"><div class="hbar"></div></div>
+    </div>
+
+    <!-- 4. 퀴즈 -->
+    <div class="screen" id="sc-quiz">
+        <div class="qz-head">
+            <button class="back-btn" onclick="showSc('words')">←</button>
+            <div class="wl-title">오늘의 퀴즈</div>
+            <div class="qprog" id="qprog">1/5</div>
+        </div>
+        <div class="qz-body">
+            <div class="qdots" id="qdots"></div>
+            <div class="qqbox" id="qqbox"><div class="qqlbl" id="qqlbl">퀴즈</div><div class="qqword" id="qword"></div><div class="qqhint" id="qhint"></div></div>
+            <div class="qopts" id="qopts"></div>
+        </div>
+        <div class="hbar-wrap"><div class="hbar"></div></div>
+    </div>
+
+    <!-- 5. 완료 -->
+    <div class="screen" id="sc-complete">
+        <div class="cp-body">
+            <div class="cp-icon">🎉</div>
+            <div class="cp-title">퀴즈 완료!</div>
+            <div class="cp-sub" id="cpSub">오늘도 열심히 공부했어요!</div>
+            <div class="cp-stats">
+                <div class="stat-box"><div class="stat-n" id="cpWords" style="color:#7F77DD">0</div><div class="stat-l">학습 단어</div></div>
+                <div class="stat-box"><div class="stat-n" id="cpScore" style="color:#7F77DD">0/5</div><div class="stat-l">퀴즈 점수</div></div>
+                <div class="stat-box"><div class="stat-n" id="cpStreak" style="color:#D97706">0</div><div class="stat-l">연속 학습일</div></div>
+            </div>
+            <button class="cp-btn" id="cpBtn" onclick="showSc('home')" style="background:#7F77DD">홈으로 돌아가기</button>
+            <div class="cp-guest-note" id="cpGuestNote" style="display:none">기록을 저장하려면 <button onclick="doLogout()">로그인</button>하세요</div>
+        </div>
+        <div class="hbar-wrap"><div class="hbar"></div></div>
+    </div>
+
+    <!-- 6. 내 정보 -->
+    <div class="screen" id="sc-mypage">
+        <div class="my-head">
+            <button class="back-btn" onclick="showSc('home')">←</button>
+            <div class="my-head-title">내 정보</div>
+            <div style="width:32px"></div>
+        </div>
+        <div class="my-body">
+            <div id="guestCta" style="display:none" class="guest-cta">
+                <div><div class="guest-cta-t">로그인하고 기록 저장하기</div><div class="guest-cta-s">학습 기록이 영구적으로 보관돼요</div></div>
+                <button class="guest-cta-btn" onclick="doLogout()">로그인 →</button>
+            </div>
+            <div class="profile-card">
+                <div class="profile-avatar" id="profileEmoji">😊</div>
+                <div style="flex:1;min-width:0">
+                    <div class="profile-name" id="profileName">사용자</div>
+                    <div class="profile-email" id="profileEmail"></div>
+                    <div class="profile-provider" id="profileProvider">👤 게스트</div>
+                </div>
+            </div>
+            <div class="stats-row">
+                <div class="stat-card"><div class="sn" id="myTotal">0</div><div class="sl">총 학습단어</div></div>
+                <div class="stat-card"><div class="sn" id="myStreak" style="color:#D97706">0🔥</div><div class="sl">연속 학습일</div></div>
+                <div class="stat-card"><div class="sn" id="myQuiz">0</div><div class="sl">퀴즈 완료</div></div>
+            </div>
+            <div class="streak-card">
+                <div class="streak-icon">🔥</div>
+                <div><div class="streak-t" id="streakMsg">오늘도 학습을 시작해보세요!</div><div class="streak-s" id="streakSub">기록이 쌓일수록 실력이 올라요</div></div>
+            </div>
+            <div class="my-sec-title">설정</div>
+            <div class="menu-item" onclick="toggleDarkMode()"><div class="mi-l"><span class="mi-ic">🌙</span><span class="mi-tx">다크 모드</span></div><div class="toggle-switch" id="darkModeToggle"></div></div>
+            <div class="menu-item"><div class="mi-l"><span class="mi-ic">🔔</span><span class="mi-tx">학습 알림 설정</span></div><span class="mi-ar">›</span></div>
+            <div class="menu-item"><div class="mi-l"><span class="mi-ic">🎯</span><span class="mi-tx">하루 목표 단어 수</span></div><span class="mi-ar">› 20개</span></div>
+            <div class="menu-item"><div class="mi-l"><span class="mi-ic">📊</span><span class="mi-tx">학습 통계 보기</span></div><span class="mi-ar">›</span></div>
+            <div class="menu-item"><div class="mi-l"><span class="mi-ic">❓</span><span class="mi-tx">도움말 및 피드백</span></div><span class="mi-ar">›</span></div>
+            <button class="logout-btn" id="logoutBtn" onclick="doLogout()">로그아웃</button>
+        </div>
+        <div class="bnav">
+            <button class="ni" onclick="showSc('home')"><span class="ni-ic">🏠</span>홈</button>
+            <button class="ni"><span class="ni-ic">📖</span>단어장</button>
+            <button class="ni"><span class="ni-ic">📊</span>통계</button>
+            <button class="ni on"><span class="ni-ic">👤</span>내 정보</button>
+        </div>
+        <div class="hbar-wrap"><div class="hbar"></div></div>
+    </div>
+</div><!-- .phone -->
+
+<script src="app.js"></script>
+</body>
+</html>
